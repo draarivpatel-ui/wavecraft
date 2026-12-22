@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6fa">
+  <meta name="description" content="WaveCraft is a playable explorable about Fourier series, epicycles, and sound synthesis.">
+  <title>WaveCraft | See sound take shape</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the explorable</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="WaveCraft home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M4 21c5-14 9-14 14 0s9 14 18 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <path d="M4 29c5-8 9-8 14 0s9 8 18 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+      </svg>
+      <span>WaveCraft</span>
+    </a>
+    <nav class="chapter-nav" aria-label="Explorable chapters">
+      <a href="#chapter-1">Stack waves</a>
+      <a href="#chapter-2">Draw and decompose</a>
+      <a href="#chapter-3">Cancel noise</a>
+      <a href="#chapter-4">Match the mystery</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="theme-sun" d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <circle class="theme-sun" cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path class="theme-moon" d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+      <span id="themeLabel">Dark</span>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">See sound<br>take shape.</h1>
+        <a class="primary-button" href="#chapter-1">Start with one wave</a>
+      </div>
+      <div class="hero-instrument">
+        <canvas id="heroCanvas" class="canvas hero-canvas" role="img" aria-label="An animated composite wave made from rotating harmonic circles">
+          A composite wave drawn from harmonic circles.
+        </canvas>
+        <div class="instrument-caption">
+          <span>One wave, many circles</span>
+          <span class="live-label"><span class="live-dot"></span> Live math</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="opening-note" aria-label="The big idea">
+      <p>Every sound has a recipe. WaveCraft lets you taste the ingredients, draw your own recipe, and hear what happens when two waves disagree.</p>
+      <div class="formula" aria-label="A Fourier series adds sine waves">
+        <span>f(t) =</span>
+        <span>a<sub>1</sub> sin(t + p<sub>1</sub>) + a<sub>2</sub> sin(2t + p<sub>2</sub>) + ...</span>
+      </div>
+    </section>
+
+    <section class="chapter" id="chapter-1" aria-labelledby="chapter-1-title">
+      <div class="chapter-heading">
+        <h2 id="chapter-1-title"><span class="chapter-number">Chapter 1</span>Stack pure sine waves</h2>
+        <p>A single sine wave is smooth and predictable. Add more harmonics, change their phase, and watch a new timbre appear.</p>
+      </div>
+      <div class="preset-row" role="group" aria-label="Waveform presets">
+        <button type="button" class="preset-button" data-preset="sine" aria-pressed="true">Sine</button>
+        <button type="button" class="preset-button" data-preset="square" aria-pressed="false">Square</button>
+        <button type="button" class="preset-button" data-preset="sawtooth" aria-pressed="false">Sawtooth</button>
+        <button type="button" class="preset-button" data-preset="triangle" aria-pressed="false">Triangle</button>
+        <button type="button" class="preset-button" data-preset="clarinet" aria-pressed="false">Clarinet</button>
+      </div>
+      <div class="lab-grid mixer-grid">
+        <div class="panel mixer-panel">
+          <div class="panel-heading">
+            <h3>Harmonic mixer</h3>
+            <span class="data-label" id="mixerSummary">8 harmonics</span>
+          </div>
+          <div id="harmonicControls" class="harmonic-controls"></div>
+        </div>
+        <div class="panel scope-panel">
+          <div class="panel-heading">
+            <h3>Waveform scope</h3>
+            <span class="data-label"> amplitude / time</span>
+          </div>
+          <canvas id="mixerCanvas" class="canvas mixer-canvas" role="img" aria-label="The summed waveform and its individual harmonics">
+            The summed waveform and its harmonics.
+          </canvas>
+          <div class="scope-footer">
+            <div class="legend" aria-label="Waveform legend">
+              <span><i class="legend-line legend-sum"></i> Sum</span>
+              <span><i class="legend-line legend-part"></i> Harmonics</span>
+            </div>
+            <button type="button" class="sound-button" id="mixerAudio" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4Zm12-1c1.3 1.7 1.3 4.3 0 6M18.5 6.5c3 3 3 8 0 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span id="mixerAudioLabel">Play wave</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <p class="chapter-takeaway">The shape of the wave changes the sound. The recipe, not just the loudness, makes a clarinet different from a flute.</p>
+    </section>
+
+    <section class="chapter chapter-tint" id="chapter-2" aria-labelledby="chapter-2-title">
+      <div class="chapter-heading">
+        <h2 id="chapter-2-title"><span class="chapter-number">Chapter 2</span>Draw any wave. Watch it unfold.</h2>
+        <p>Draw one repeating cycle with a mouse, pen, or finger. A real discrete Fourier transform finds the circles hiding inside your line.</p>
+      </div>
+      <div class="draw-toolbar">
+        <p class="instruction" id="drawHelp">Draw inside the left scope. The analysis updates as you move.</p>
+        <div class="button-row" role="group" aria-label="Drawing presets">
+          <button type="button" class="small-button" data-draw-preset="sine">Sine</button>
+          <button type="button" class="small-button" data-draw-preset="square">Square</button>
+          <button type="button" class="small-button" data-draw-preset="sawtooth">Sawtooth</button>
+          <button type="button" class="small-button" data-draw-preset="triangle">Triangle</button>
+          <button type="button" class="small-button" id="clearDrawing">Clear</button>
+        </div>
+      </div>
+      <div class="draw-grid">
+        <div class="panel draw-panel">
+          <div class="panel-heading"><h3>Your periodic line</h3><span class="data-label" id="drawStatus">Ready to draw</span></div>
+          <canvas id="drawCanvas" class="canvas draw-canvas" tabindex="0" role="img" aria-label="Draw one cycle of a periodic waveform here">
+            Draw a periodic waveform here.
+          </canvas>
+          <div class="legend"><span><i class="legend-line legend-target"></i> Your wave</span><span><i class="legend-line legend-reconstruction"></i> Reconstruction</span></div>
+        </div>
+        <div class="panel epicycle-panel">
+          <div class="panel-heading"><h3>Epicycle engine</h3><span class="data-label"> rotating vectors</span></div>
+          <canvas id="epicycleCanvas" class="canvas epicycle-canvas" role="img" aria-label="Rotating Fourier epicycles tracing the drawn wave">
+            Rotating Fourier epicycles.
+          </canvas>
+        </div>
+      </div>
+      <div class="panel spectrum-panel">
+        <div class="panel-heading">
+          <h3>The spectrum is the recipe</h3>
+          <span class="data-label"> magnitude + phase</span>
+        </div>
+        <canvas id="spectrumCanvas" class="canvas spectrum-canvas" role="img" aria-label="Magnitude bars and phase markers for the drawn waveform">
+          Magnitude and phase spectrum.
+        </canvas>
+        <div class="spectrum-controls">
+          <label class="range-label" for="harmonicCount">Number of harmonics N <output id="harmonicCountOutput" for="harmonicCount">8</output></label>
+          <input id="harmonicCount" type="range" min="0" max="24" step="1" value="8">
+          <div class="readout-row">
+            <span>Reconstruction RMSE <strong id="reconstructionError">0.000</strong></span>
+            <span id="spectrumSummary">128 samples analyzed</span>
+          </div>
+        </div>
+      </div>
+      <p class="chapter-takeaway">Keep N small and the corners round off. Add harmonics and the Gibbs overshoot narrows, but never completely disappears at a jump.</p>
+    </section>
+
+    <section class="chapter" id="chapter-3" aria-labelledby="chapter-3-title">
+      <div class="chapter-heading">
+        <h2 id="chapter-3-title"><span class="chapter-number">Chapter 3</span>Make noise disappear</h2>
+        <p>Noise-canceling headphones listen to a sound, flip its phase by <strong>&pi; radians</strong>, and add the result. The two waves cancel.</p>
+      </div>
+      <div class="phase-grid">
+        <div class="panel phase-scope-panel">
+          <div class="panel-heading"><h3>Phase laboratory</h3><span class="data-label" id="phaseStatus"> Destructive interference</span></div>
+          <canvas id="phaseCanvas" class="canvas phase-canvas" role="img" aria-label="Original noise, phase shifted noise, and their sum">
+            Original noise, shifted noise, and their sum.
+          </canvas>
+          <div class="legend phase-legend"><span><i class="legend-line legend-noise"></i> Noise</span><span><i class="legend-line legend-anti"></i> Shifted</span><span><i class="legend-line legend-result"></i> Sum</span></div>
+        </div>
+        <div class="panel phase-controls-panel">
+          <h3>Headphone controls</h3>
+          <label class="range-label" for="phaseShift">Phase shift <output id="phaseShiftOutput" for="phaseShift">180 deg</output></label>
+          <input id="phaseShift" type="range" min="0" max="360" step="1" value="180">
+          <div class="phase-presets" role="group" aria-label="Phase presets">
+            <button type="button" class="small-button" data-phase="0">0 deg</button>
+            <button type="button" class="small-button" data-phase="90">90 deg</button>
+            <button type="button" class="small-button" data-phase="180">180 deg</button>
+          </div>
+          <label class="toggle-row" for="cancellationToggle">
+            <input id="cancellationToggle" type="checkbox" checked>
+            <span>Add the inverted wave</span>
+          </label>
+          <div class="cancellation-equation">sin(t) + sin(t + &pi;) = 0</div>
+          <div class="residual-card">
+            <span>Remaining wave RMS</span>
+            <strong id="phaseResidual">0.000</strong>
+          </div>
+          <button type="button" class="sound-button" id="phaseAudio" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4Zm12-1c1.3 1.7 1.3 4.3 0 6M18.5 6.5c3 3 3 8 0 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="phaseAudioLabel">Hear the cancellation</span>
+          </button>
+          <p class="control-note">Audio is synthesized only after you press play. No recordings are used.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter chapter-tint" id="chapter-4" aria-labelledby="chapter-4-title">
+      <div class="chapter-heading">
+        <h2 id="chapter-4-title"><span class="chapter-number">Chapter 4</span>Match the mystery wave</h2>
+        <p>Five target waves are waiting. Tune amplitude and phase until your teal line sits on top of the coral target.</p>
+      </div>
+      <div class="puzzle-progress-row">
+        <div id="puzzleTabs" class="puzzle-tabs" role="tablist" aria-label="Mystery wave challenges"></div>
+        <span class="data-label" id="puzzleProgress">0 of 5 complete</span>
+      </div>
+      <div class="puzzle-grid">
+        <div class="panel puzzle-scope-panel">
+          <div class="panel-heading"><h3>Target and your wave</h3><span class="data-label"> RMSE scored live</span></div>
+          <div class="puzzle-canvas-wrap">
+            <canvas id="puzzleCanvas" class="canvas puzzle-canvas" role="img" aria-label="Mystery target wave and the player's adjustable wave">
+              Mystery target and player wave.
+            </canvas>
+            <div id="celebration" class="celebration" hidden aria-live="polite">
+              <canvas id="celebrationCanvas" class="celebration-canvas" aria-hidden="true"></canvas>
+              <strong id="celebrationText">Wave matched</strong>
+            </div>
+          </div>
+          <div class="legend"><span><i class="legend-line legend-target"></i> Mystery target</span><span><i class="legend-line legend-sum"></i> Your wave</span></div>
+        </div>
+        <div class="panel puzzle-controls-panel">
+          <h3 id="puzzleTitle">The missing overtone</h3>
+          <p id="puzzleDescription">A plain tone is hiding one partner.</p>
+          <div id="puzzleControls" class="puzzle-controls"></div>
+          <div class="score-row">
+            <div><span class="score-label">Match</span><strong id="puzzleScore">0%</strong></div>
+            <div><span class="score-label">RMSE</span><strong id="puzzleRmse">0.000</strong></div>
+            <div><span class="score-label">Stars</span><strong id="puzzleStars">0 / 3</strong></div>
+          </div>
+          <p id="puzzleStatus" class="puzzle-status" role="status" aria-live="polite">Tune the controls to begin.</p>
+          <div class="button-row puzzle-actions">
+            <button type="button" class="small-button" id="hintButton" aria-expanded="false">Show a hint</button>
+            <button type="button" class="small-button" id="resetPuzzle">Reset</button>
+            <button type="button" class="primary-button compact" id="nextPuzzle">Next wave</button>
+          </div>
+          <p id="puzzleHint" class="hint-box" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-note" aria-label="About WaveCraft">
+      <h2>Keep your ears on the math.</h2>
+      <p>Every line, circle, spectrum bar, and sound in WaveCraft is generated from deterministic equations in Canvas, SVG, and the Web Audio API. There are no generated images, recorded sounds, external libraries, or network requests.</p>
+      <a class="text-link" href="#top">Back to the first wave</a>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <span>WaveCraft</span>
+    <span>An explorable about Fourier series, epicycles, and sound.</span>
+  </footer>
+  <noscript><p class="noscript-note">WaveCraft needs JavaScript for its interactive Canvas and Web Audio experiments.</p></noscript>
+</body>
+</html>
